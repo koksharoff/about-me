@@ -367,13 +367,19 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
 .contact__val { color: var(--muted); font-size: 15px; }
 .contact__arrow { color: var(--accent-ink); font-weight: 700; transition: transform .25s var(--ease); }
 .contact:hover .contact__arrow { transform: translateX(4px); }
-.social-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.contact-card .btn { margin-top: 24px; }
+.social-links { display: flex; gap: 10px; margin-top: 22px; }
 .social-links a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px;
-  background: var(--paper); color: var(--ink); border-radius: 999px;
-  font-size: 15px; font-weight: 600; text-decoration: none;
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid rgba(255,255,255,.32); border-radius: 50%; color: #fff;
 }
-.social-links a:hover, .social-links a:focus-visible { background: var(--soft); color: var(--accent-ink); }
+.social-links svg { width: 21px; height: 21px; fill: currentColor; }
+.social-links a:hover, .social-links a:focus-visible { background: var(--accent); color: var(--on-accent); }
+@media (min-width: 1050px) {
+  .hero__copy { position: static; }
+  .hero__inner { padding-right: 88px; }
+  .social-links { position: absolute; right: var(--gutter); top: 50%; flex-direction: column; margin: -76px 0 0; }
+}
 .coffee-meeting {
   display: flex; align-items: center; justify-content: space-between;
   gap: clamp(24px, 7vw, 100px); margin-top: clamp(64px, 9vw, 120px);
@@ -387,7 +393,6 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
 .coffee-meeting__cup img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; transform: scale(1.45); }
 .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .direction { width: 1em; height: 1em; fill: currentColor; vertical-align: -.1em; flex: none; }
-.social-links a { gap: 8px; }
 @media (max-width: 650px) {
   .coffee-meeting { flex-direction: column-reverse; align-items: flex-start; }
   .coffee-meeting__cup { width: 120px; }
