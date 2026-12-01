@@ -30,6 +30,47 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
   document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
 
+  // Ease between anchors while leaving wheel, touch and keyboard scrolling native.
+  let scrollFrame = 0;
+  const cancelScroll = () => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
+  };
+  for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
+    window.addEventListener(event, cancelScroll, { passive: true });
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    cancelScroll();
+    const start = window.scrollY;
+    const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const top = target.id === 'top' ? 0 : start + target.getBoundingClientRect().top - offset;
+    const end = Math.max(0, Math.min(top, root.scrollHeight - innerHeight));
+    const distance = end - start;
+    const duration = Math.min(1150, 320 + Math.sqrt(Math.abs(distance)) * 10);
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    const started = performance.now();
+    const move = now => {
+      const t = reduce.matches || Math.abs(distance) < 1 ? 1 : Math.min(1, (now - started) / duration);
+      // Quintic easing starts and ends with zero velocity and acceleration.
+      const progress = t * t * t * (10 + t * (-15 + 6 * t));
+      window.scrollTo(0, start + distance * progress);
+      if (t < 1) {
+        scrollFrame = requestAnimationFrame(move);
+      } else {
+        scrollFrame = 0;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    };
+    move(started);
+  });
+
   /* ---------- section titles: split into words ---------- */
   document.querySelectorAll('main h2').forEach(h => {
     let i = 0;
