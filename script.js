@@ -47,19 +47,19 @@
     if (!target) return;
     event.preventDefault();
     cancelScroll();
-    const start = window.scrollY;
+    const current = window.scrollY;
     const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-    const top = target.id === 'top' ? 0 : start + target.getBoundingClientRect().top - offset;
+    const top = target.id === 'top' ? 0 : current + target.getBoundingClientRect().top - offset;
     const end = Math.max(0, Math.min(top, root.scrollHeight - innerHeight));
-    const distance = end - start;
-    const duration = Math.min(1150, 320 + Math.sqrt(Math.abs(distance)) * 10);
+    const distance = end - current;
+    const duration = Math.min(1750, 580 + Math.sqrt(Math.abs(distance)) * 14);
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     const started = performance.now();
     const move = now => {
-      const t = reduce.matches || Math.abs(distance) < 1 ? 1 : Math.min(1, (now - started) / duration);
+      const t = Math.abs(distance) < 1 ? 1 : Math.min(1, (now - started) / duration);
       // Quintic easing starts and ends with zero velocity and acceleration.
       const progress = t * t * t * (10 + t * (-15 + 6 * t));
-      window.scrollTo(0, start + distance * progress);
+      window.scrollTo({ top: current + distance * progress, behavior: 'instant' });
       if (t < 1) {
         scrollFrame = requestAnimationFrame(move);
       } else {
