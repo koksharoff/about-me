@@ -3,32 +3,10 @@
   root.classList.remove('no-js');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- hero: field rows converging to the horizon ---------- */
-  const rows = document.getElementById('rows');
-  if (rows) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const vx = 760, vy = 120;          // vanishing point
-    for (let i = -26; i <= 26; i++) {
-      const p = document.createElementNS(NS, 'path');
-      const bx = 600 + i * 70;
-      p.setAttribute('d', `M${vx} ${vy} Q ${(vx + bx) / 2} ${vy + 260} ${bx} 700`);
-      rows.appendChild(p);
-    }
-    for (let k = 1; k <= 9; k++) {       // horizontal furrows, denser near the horizon
-      const t = Math.pow(k / 9, 2.2);
-      const y = vy + (700 - vy) * t;
-      const l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', 0); l.setAttribute('x2', 1200);
-      l.setAttribute('y1', y); l.setAttribute('y2', y);
-      l.setAttribute('stroke-opacity', (0.15 + t * 0.35).toFixed(2));
-      rows.appendChild(l);
-    }
-  }
-
   /* ---------- header: light over light sections, burger ---------- */
   const header = document.querySelector('.header');
   const hero = document.querySelector('.hero');
-  const darkBlocks = [...document.querySelectorAll('.hero, .night, .join')];
+  const darkBlocks = [...document.querySelectorAll('.night, .join')];
   const updateHeader = () => {
     const y = 40;
     const overDark = darkBlocks.some(el => {
