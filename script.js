@@ -6,7 +6,7 @@
   /* ---------- header: light over light sections, burger ---------- */
   const header = document.querySelector('.header');
   const hero = document.querySelector('.hero');
-  const darkBlocks = [...document.querySelectorAll('.night, .join')];
+  const darkBlocks = [...document.querySelectorAll('.hero, .night, .join')];
   const updateHeader = () => {
     const y = 40;
     const overDark = darkBlocks.some(el => {

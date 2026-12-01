@@ -122,22 +122,25 @@ img { display: block; max-width: 100%; }
 .burger { display: none; }
 
 /* ---------- hero ---------- */
-.hero { padding: 90px var(--gutter) 0; }
+.hero {
+  background: var(--night-2); color: #fff; overflow: hidden;
+  background-image: radial-gradient(ellipse at 28% 60%, rgba(var(--glow), .18), transparent 62%);
+}
 .hero__inner {
   position: relative; isolation: isolate; overflow: hidden;
-  max-width: 1152px; min-height: 390px; aspect-ratio: 1.77;
-  padding: clamp(32px, 4vw, 64px) 5% 40px 49%;
-  background: #585952; color: #fff; border-radius: var(--r-md);
+  max-width: var(--max); min-height: 100svh;
+  padding: clamp(128px, 20svh, 230px) var(--gutter) 64px min(51%, 612px);
+
 }
 .hero__portrait {
-  position: absolute; z-index: -1; top: 2%; left: -1%;
-  width: 52%; height: auto;
+  position: absolute; z-index: -1; bottom: 0; left: 0;
+  width: min(50%, 550px, 57svh); height: auto;
 }
 .hero__copy { position: relative; }
 .hero h1 { font-size: clamp(48px, 6.5vw, 92px); line-height: .96; letter-spacing: -.06em; }
 .hero__copy p { margin: 22px 0 24px; font-size: clamp(16px, 1.5vw, 20px); }
 .coffee {
-  position: relative; display: inline-flex; gap: .5em; align-items: center;
+  position: relative; display: inline-flex; gap: .5em; align-items: center; color: var(--accent-light);
   padding: 9px 0; border-bottom: 1px solid currentColor; text-decoration: none; font-weight: 600;
 }
 .coffee img {
@@ -146,17 +149,17 @@ img { display: block; max-width: 100%; }
 }
 .coffee:hover img, .coffee:focus-visible img { opacity: 1; transform: scale(1); }
 @media (max-width: 650px) {
-  .hero { padding: 86px 12px 0; }
+
   .hero__inner {
-    aspect-ratio: auto; min-height: 0; padding: 28px 22px 0;
-    display: flex; flex-direction: column; border-radius: var(--r-sm);
+    min-height: 100svh; padding: 96px var(--gutter) 0;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
   .hero__copy { order: -1; align-self: flex-end; }
   .hero h1 { font-size: clamp(40px, 10.8vw, 64px); }
   .hero__copy p { margin: 12px 0 6px; }
   .hero__portrait {
-    position: static; width: min(94%, 370px); height: clamp(245px, 69vw, 370px);
-    object-fit: cover; object-position: center top; margin: 16px 0 0 -12px;
+    position: static; width: min(94%, 370px); height: auto; max-height: 58svh;
+    object-fit: contain; object-position: left bottom; margin-top: 20px;
   }
   .coffee img { left: auto; right: 0; bottom: 100%; }
 }
