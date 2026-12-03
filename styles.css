@@ -321,7 +321,6 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
   padding: clamp(28px, 3.4vw, 44px); display: flex; flex-direction: column;
 }
 .interest { align-self: start; }
-.interest__text p + p { margin-top: 1em; }
 .interest__count { font-size: 13px; font-weight: 700; color: var(--accent-light); letter-spacing: .06em; }
 .interest h3 { margin-top: 14px; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -.05em; line-height: 1; }
 .interest__sub { margin-top: 10px; color: rgba(255,255,255,.62); font-size: 16px; }
@@ -387,8 +386,7 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
   gap: clamp(24px, 7vw, 100px); margin-top: clamp(64px, 9vw, 120px);
 }
 .coffee-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.coffee-actions .btn { width: 48px; height: 48px; padding: 0; justify-content: center; }
-.coffee-actions svg { width: 23px; height: 23px; fill: currentColor; }
+.coffee-actions svg:first-child { width: 23px; height: 23px; fill: currentColor; }
 .coffee-meeting__copy { flex: 1; }
 .coffee-meeting p { max-width: 39ch; margin: 18px 0 24px; color: rgba(255,255,255,.75); }
 .coffee-meeting__cup {
