@@ -384,6 +384,7 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.0
   display: flex; align-items: center; justify-content: space-between;
   gap: clamp(24px, 7vw, 100px); margin-top: clamp(64px, 9vw, 120px);
 }
+.coffee-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .coffee-meeting__copy { flex: 1; }
 .coffee-meeting p { max-width: 39ch; margin: 18px 0 24px; color: rgba(255,255,255,.75); }
 .coffee-meeting__cup {
